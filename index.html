@@ -1,183 +1,601 @@
-<script src="https://concurfortunes.com/94/cb/a4/94cba44db07324ce70291446a18959c8.js"></script>
-
-
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-    <title>CineArena.site</title>
+    <title>CineArena.site • Live Sports Hub</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
-    
     <style>
-        :root {
-            --primary-gradient: linear-gradient(90deg, #00c6ff 0%, #0072ff 100%);
-            --bg-color: #f4f6f9;
-            --card-bg: #ffffff;
-            --text-color: #333;
-            --accent-gold: #FFD700;
-            --accent-red: #ff4d4d;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-        
+        :root {
+            --primary-gradient: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+            --bg-color: #f4f6fc;
+            --card-bg: #ffffff;
+            --text-dark: #1e2a3e;
+            --accent-gold: #FFD966;
+            --live-red: #e63946;
+            --soft-shadow: 0 8px 20px rgba(0,0,0,0.05), 0 2px 4px rgba(0,0,0,0.02);
+        }
+
         body {
             font-family: 'Poppins', sans-serif;
-            background-color: var(--bg-color);
-            padding-top: 75px; 
-            padding-bottom: 95px; 
+            background: var(--bg-color);
+            padding-top: 70px;
+            padding-bottom: 85px;
         }
 
-        /* --- ORIGINAL HEADER --- */
+        /* Header */
         header {
-            position: fixed; top: 0; left: 0; width: 100%; height: 60px; 
-            z-index: 1000; background: var(--primary-gradient); 
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 0 15px; box-shadow: 0 2px 10px rgba(0, 114, 255, 0.3);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 18px;
+            z-index: 1100;
+            box-shadow: 0 4px 12px rgba(0,114,255,0.25);
         }
 
-        .logo-box a { font-size: 20px; font-weight: 900; text-decoration: none; }
-        .logo-text-white { color: #ffffff; }
-        .logo-text-gold { color: var(--accent-gold); } 
+        .logo-box a {
+            font-size: 22px;
+            font-weight: 800;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+        .logo-text-white { color: white; }
+        .logo-text-gold { color: var(--accent-gold); }
 
-        .header-icons { display: flex; gap: 8px; }
+        .header-icons {
+            display: flex;
+            gap: 10px;
+        }
         .tg-circle {
-            width: 32px; height: 32px; background: white; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            text-decoration: none; box-shadow: 0 2px 5px rgba(0,0,0,0.15); border: none;
+            width: 34px;
+            height: 34px;
+            background: rgba(255,255,255,0.95);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        .tg-circle i { font-size: 18px; }
+        .tg-circle:active { transform: scale(0.92); }
+
+        /* 3-Column Grid */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            padding: 12px 12px 8px 12px;
         }
 
-        /* --- GRID CONTAINER --- */
-        .grid-container { 
-            display: grid; 
-            grid-template-columns: repeat(3, 1fr); 
-            gap: 12px; 
-            padding: 10px; 
-            align-items: start;
-        }
-        
         .exam-card {
-            background: var(--card-bg); border-radius: 15px; padding: 12px 6px;
-            text-align: center; border: 1px solid rgba(0,0,0,0.05); 
-            display: flex; flex-direction: column; align-items: center;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.03); transition: 0.2s; cursor: pointer;
-            min-height: 160px;
+            background: var(--card-bg);
+            border-radius: 22px;
+            padding: 14px 6px 12px;
+            text-align: center;
+            box-shadow: var(--soft-shadow);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: 1px solid rgba(0,0,0,0.03);
+            backdrop-filter: blur(0px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 168px;
         }
-        .exam-card:active { transform: scale(0.96); }
+        .exam-card:active { transform: scale(0.97); background: #fefefe; }
 
-        .card-icon-bg { 
-            width: 75px; height: 75px; border-radius: 12px; 
-            overflow: hidden; margin-bottom: 8px; background: #f0f0f0;
-            display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.08); flex-shrink: 0;
+        .card-icon-bg {
+            width: 80px;
+            height: 80px;
+            border-radius: 18px;
+            overflow: hidden;
+            margin-bottom: 10px;
+            background: #eef2f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
         }
-        .card-icon-bg img { width: 100%; height: 100%; object-fit: cover; }
-        
-        .card-label { 
-            font-size: 10px; font-weight: 700; color: #444; min-height: 38px;
-            line-height: 1.25; margin-bottom: 2px; display: -webkit-box;
-            -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
-            word-break: break-word;
+        .card-icon-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
-        .status-badge { font-size: 9px; font-weight: 800; margin-top: auto; color: #0072ff; }
-        .status-badge.live { color: var(--accent-red); font-weight: 900; }
-
-        /* --- QUALITY MODAL --- */
-        #quality-modal {
-            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.85); z-index: 2000; align-items: center; justify-content: center;
+        .card-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #1e2f3e;
+            line-height: 1.35;
+            margin: 5px 0 3px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            padding: 0 4px;
+            min-height: 32px;
         }
-        .quality-content { 
-            background: white; width: 85%; max-width: 320px; padding: 25px; 
-            border-radius: 20px; text-align: center; border: 2px solid #0072ff; 
+
+        .status-badge {
+            font-size: 9px;
+            font-weight: 800;
+            margin-top: 6px;
+            background: #eef2fa;
+            padding: 3px 8px;
+            border-radius: 30px;
+            display: inline-block;
+            color: #2c3e66;
+        }
+        .status-badge.live {
+            background: #ffe6e8;
+            color: var(--live-red);
+            animation: pulseBadge 1.2s infinite;
+        }
+        @keyframes pulseBadge {
+            0% { opacity: 0.7; }
+            50% { opacity: 1; background: #ffd9dc; }
+            100% { opacity: 0.7; }
+        }
+
+        /* Modal (Quality & Disclaimer) */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.88);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .quality-content, .modal-content {
+            background: white;
+            width: 88%;
+            max-width: 340px;
+            padding: 26px 20px;
+            border-radius: 32px;
+            text-align: center;
+            border: 1px solid rgba(0,114,255,0.3);
+            box-shadow: 0 20px 35px rgba(0,0,0,0.2);
         }
         .quality-btn {
-            display: block; width: 100%; padding: 12px; margin: 8px 0;
-            background: #f0f4f8; border: 1px solid #ddd; border-radius: 25px;
-            font-weight: 800; color: #333; cursor: pointer;
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            background: #f0f4fa;
+            border: none;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 15px;
+            color: #1f2a44;
+            cursor: pointer;
+            transition: 0.15s;
         }
-        .quality-btn:active { background: var(--primary-gradient); color: white; }
+        .quality-btn:active { background: var(--primary-gradient); color: white; transform: scale(0.98); }
 
-        /* --- ORIGINAL BOTTOM NAV --- */
+        /* Bottom Navigation */
         .bottom-nav {
-            position: fixed; bottom: 0; left: 0; width: 100%; height: 75px;
-            background: var(--primary-gradient); display: flex;
-            justify-content: space-around; align-items: center; z-index: 1000;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 75px;
+            background: var(--primary-gradient);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 1050;
+            border-radius: 20px 20px 0 0;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.08);
         }
-        .nav-btn { display: flex; flex-direction: column; align-items: center; flex: 1; cursor: pointer; opacity: 0.7; }
-        .nav-btn.active { opacity: 1; }
-        .nav-svg { width: 28px; height: 28px; margin-bottom: 4px; }
-        .nav-label { font-size: 10px; color: white; font-weight: 700; text-transform: uppercase; }
+        .nav-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: 0.1s;
+        }
+        .nav-btn.active { opacity: 1; transform: translateY(-2px);}
+        .nav-svg { width: 26px; height: 26px; margin-bottom: 5px; }
+        .nav-label { font-size: 10px; font-weight: 700; color: white; letter-spacing: 0.5px; }
         .nav-btn.active .nav-label { color: var(--accent-gold); }
 
-        .modal-overlay {
-            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.85); z-index: 2000; align-items: center; justify-content: center;
+        /* empty / loader */
+        .loader-placeholder {
+            text-align: center;
+            padding: 60px 20px;
+            color: #555;
+            grid-column: span 3;
         }
-        .modal-content { background: white; width: 85%; max-width: 350px; padding: 25px; border-radius: 20px; text-align: center; border: 2px solid #0072ff; }
+        .live-tag {
+            font-size: 8px;
+            background: #e63946;
+            color: white;
+            border-radius: 20px;
+            padding: 2px 8px;
+            margin-left: 5px;
+        }
+        button {
+            background: none;
+            border: none;
+        }
+        .footer-note {
+            font-size: 9px;
+            text-align: center;
+            color: #6c7a8e;
+            margin: 15px 0 20px;
+        }
     </style>
 </head>
 <body>
 
-    <header>
-        <div class="logo-box">
-            <a href="https://cinearena.site"><span class="logo-text-white">CineArena</span><span class="logo-text-gold">.SITE</span></a>
-        </div>
-        <div class="header-icons">
-            <button class="tg-circle" onclick="toggleDisclaimer()"><i class="fas fa-exclamation-triangle" style="color:#FFC107"></i></button>
-            <a href="https://t.me/cine_arena" class="tg-circle" target="_blank"><i class="fab fa-telegram-plane" style="color:#0088cc"></i></a>
-            <a href="https://t.me/cricstream" class="tg-circle" target="_blank"><i class="fas fa-paper-plane" style="color:#ff3b30"></i></a>
-            <a href="https://t.me/cine_arena" class="tg-circle" target="_blank"><i class="fab fa-telegram" style="color:#28a745"></i></a>
-        </div>
-    </header>
-
-    <div id="disclaimer-modal" class="modal-overlay">
-        <div class="modal-content">
-            <h3 style="color:#0072ff">Disclaimer</h3>
-            <p style="font-size:12px; margin:15px 0; line-height:1.5; color:#555;">This site is not affiliated with any television channel. All content is copyright of their respective owners. We cannot accept any responsibility for the content on this site. We do not host any content.</p>
-            <div style="background:#f0f4f8; padding:10px; border-radius:8px; font-weight:bold; font-size:11px; color:#333;">Contact: cinearena01@gmail.com</div>
-            <button onclick="toggleDisclaimer()" style="margin-top:15px; background:var(--primary-gradient); color:white; border:none; padding:12px; border-radius:25px; width:100%; font-weight:bold;">Close</button>
-        </div>
+<header>
+    <div class="logo-box">
+        <a href="#"><span class="logo-text-white">CineArena</span><span class="logo-text-gold">.SITE</span></a>
     </div>
-
-    <div id="quality-modal" class="modal-overlay">
-        <div class="quality-content">
-            <h3 style="color:#0072ff; margin-bottom:10px;">Select Quality</h3>
-            <div id="quality-list"></div>
-            <button onclick="closeQuality()" style="margin-top:15px; background:#ff4d4d; color:white; border:none; padding:10px; border-radius:25px; width:100%; font-weight:bold;">CANCEL</button>
-        </div>
+    <div class="header-icons">
+        <button class="tg-circle" onclick="toggleDisclaimer()"><i class="fas fa-info-circle" style="color:#0072ff"></i></button>
+        <a href="https://t.me/cine_arena" class="tg-circle" target="_blank"><i class="fab fa-telegram-plane" style="color:#0088cc"></i></a>
+        <a href="https://t.me/cricstream" class="tg-circle" target="_blank"><i class="fas fa-broadcast-tower" style="color:#ff6b35"></i></a>
     </div>
+</header>
 
-    <main class="grid-container" id="main-grid"></main>
+<!-- Disclaimer Modal -->
+<div id="disclaimer-modal" class="modal-overlay">
+    <div class="modal-content">
+        <h3 style="color:#0072ff; margin-bottom:8px;">📢 Disclaimer</h3>
+        <p style="font-size:12px; margin:12px 0; line-height:1.5; color:#3a4a6e;">CineArena does not host any content. All streams are embedded from official sources. We are not affiliated with any broadcaster. For takedown, contact: cinearena01@gmail.com</p>
+        <div style="background:#eef3ff; padding:8px; border-radius:25px; font-size:11px;">⚠️ For personal use only</div>
+        <button onclick="toggleDisclaimer()" style="margin-top:18px; background:var(--primary-gradient); color:white; border:none; padding:12px; border-radius:40px; width:100%; font-weight:bold;">GOT IT</button>
+    </div>
+</div>
 
-    <nav class="bottom-nav">
-        <div class="nav-btn active" onclick="filterBySport('all', this)">
-            <svg class="nav-svg" viewBox="0 0 512 512"><path fill="#FFC107" d="M256 0L0 236h38v276h178v-138h80v138h178V236h38z"/></svg>
-            <span class="nav-label">ALL</span>
-        </div>
-        <div class="nav-btn" onclick="filterBySport('Cricket', this)">
-            <svg class="nav-svg" viewBox="0 0 512 512">
-                <rect x="160" y="150" width="20" height="300" fill="#FFC107"/><rect x="246" y="150" width="20" height="300" fill="#FFC107"/><rect x="332" y="150" width="20" height="300" fill="#FFC107"/>
-                <rect x="150" y="140" width="210" height="15" fill="#795548"/><circle cx="410" cy="410" r="35" fill="#D50000"/>
-            </svg>
-            <span class="nav-label">CRICKET</span>
-        </div>
-        <div class="nav-btn" onclick="filterBySport('Football', this)">
-            <i class="fas fa-futbol nav-svg" style="color: white; font-size: 26px; display: flex; align-items: center; justify-content: center;"></i>
-            <span class="nav-label">FOOTBALL</span>
-        </div>
-        <div class="nav-btn" onclick="filterBySport('Tennis', this)">
-            <i class="fas fa-table-tennis-paddle-ball nav-svg" style="color: white; font-size: 26px; display: flex; align-items: center; justify-content: center;"></i>
-            <span class="nav-label">TENNIS</span>
-        </div>
-    </nav>
+<!-- Quality Selection Modal -->
+<div id="quality-modal" class="modal-overlay">
+    <div class="quality-content">
+        <h3 style="color:#0072ff; margin-bottom:12px;">🎬 Select Quality</h3>
+        <div id="quality-list"></div>
+        <button onclick="closeQualityModal()" style="margin-top:14px; background:#ccc; color:#222; border:none; padding:10px; border-radius:40px; width:100%; font-weight:bold;">Cancel</button>
+    </div>
+</div>
 
-    <script>
-        const _0x2b7dd3=_0x2499;(function(_0x15f97a,_0x3e4529){const _0x43a6a6=_0x2499,_0x4fbd73=_0x15f97a();while(!![]){try{const _0x724613=parseInt(_0x43a6a6(0x1eb))/0x1+-parseInt(_0x43a6a6(0x1f2))/0x2+-parseInt(_0x43a6a6(0x1de))/0x3*(-parseInt(_0x43a6a6(0x1e1))/0x4)+-parseInt(_0x43a6a6(0x1f3))/0x5*(parseInt(_0x43a6a6(0x1e4))/0x6)+-parseInt(_0x43a6a6(0x1fa))/0x7*(parseInt(_0x43a6a6(0x20f))/0x8)+-parseInt(_0x43a6a6(0x1d4))/0x9+parseInt(_0x43a6a6(0x1ff))/0xa;if(_0x724613===_0x3e4529)break;else _0x4fbd73['push'](_0x4fbd73['shift']());}catch(_0xa76810){_0x4fbd73['push'](_0x4fbd73['shift']());}}}(_0x105c,0x3004c));const _0x_api=_0x2b7dd3(0x1f4);let allMatches=[],currentFilter='all';function toggleDisclaimer(){const _0x1bc06b=_0x2b7dd3,_0x19eb97=document[_0x1bc06b(0x1c9)]('disclaimer-modal');_0x19eb97[_0x1bc06b(0x1d8)][_0x1bc06b(0x1f6)]=_0x19eb97[_0x1bc06b(0x1d8)][_0x1bc06b(0x1f6)]===_0x1bc06b(0x1cb)?'none':_0x1bc06b(0x1cb);}async function initApp(){const _0x635fbe=_0x2b7dd3;try{const _0x5dc1e9=await fetch(_0x_api),_0x386888=await _0x5dc1e9['json']();allMatches=_0x386888[_0x635fbe(0x205)],renderMatches(),setInterval(updateLiveUI,0x3e8);}catch(_0xd4aad7){console[_0x635fbe(0x1d5)](_0x635fbe(0x1f5));}}function renderMatches(){const _0x535b82=_0x2b7dd3,_0x1a9e31=document[_0x535b82(0x1c9)](_0x535b82(0x20a)),_0x30cbd3=currentFilter===_0x535b82(0x1fd)?allMatches:allMatches[_0x535b82(0x1f0)](_0x38a02f=>_0x38a02f[_0x535b82(0x208)]===currentFilter);_0x1a9e31[_0x535b82(0x20d)]=_0x30cbd3['map'](_0x30b7cc=>{const _0xfa2642=_0x535b82,_0xa96abd=_0x30b7cc[_0xfa2642(0x1f9)]===_0xfa2642(0x1e0),_0x7dde62=_0x30b7cc[_0xfa2642(0x1dc)]?.['APP']||_0x30b7cc[_0xfa2642(0x1df)],_0x576f53=new Date(_0x30b7cc['startTime'])[_0xfa2642(0x1f8)](),_0x19ff21=allMatches[_0xfa2642(0x20e)](_0x30b7cc);return _0xfa2642(0x20c)+_0x19ff21+')\x22\x20data-start=\x22'+_0x576f53+_0xfa2642(0x1fc)+_0xa96abd+_0xfa2642(0x1ed)+_0x7dde62+'\x22\x20onerror=\x22this.src=\x27https://via.placeholder.com/150?text=Sports\x27\x22></div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22card-label\x22>'+_0x30b7cc[_0xfa2642(0x1cc)]+_0xfa2642(0x1e2)+(_0xa96abd?'live':'')+'\x22>'+(_0xa96abd?_0xfa2642(0x1fb):_0xfa2642(0x202))+_0xfa2642(0x20b);})[_0x535b82(0x1ef)]('');}function showQualities(_0x949e37){const _0x3298da=_0x2b7dd3,_0x44504b=allMatches[_0x949e37];if(_0x44504b['status']!==_0x3298da(0x1e0))return alert('Not\x20Live\x20yet!');const _0xa06028=_0x44504b[_0x3298da(0x1d2)]?.[0x0]?.[_0x3298da(0x1d1)]||'',_0x309071=_0xa06028[_0x3298da(0x201)]('\x0a'),_0x1ae93e=document[_0x3298da(0x1c9)](_0x3298da(0x1cd));_0x1ae93e[_0x3298da(0x20d)]='';for(let _0x45d354=0x0;_0x45d354<_0x309071[_0x3298da(0x200)];_0x45d354++){if(_0x309071[_0x45d354][_0x3298da(0x1ee)](_0x3298da(0x1ea))){const _0x9016ba=_0x309071[_0x45d354]['split']('RESOLUTION=')[0x1][_0x3298da(0x201)](',')[0x0]['split']('x')[0x1]+'p',_0x5322cc=_0x309071[_0x45d354+0x1]['trim'](),_0x39d65c=document[_0x3298da(0x1e6)](_0x3298da(0x1fe));_0x39d65c[_0x3298da(0x209)]=_0x3298da(0x1da),_0x39d65c[_0x3298da(0x206)]='Play\x20'+_0x9016ba,_0x39d65c[_0x3298da(0x1ec)]=()=>{const _0x724ce3=_0x3298da;window[_0x724ce3(0x1c8)][_0x724ce3(0x207)]=_0x724ce3(0x1e9)+encodeURIComponent(_0x5322cc);},_0x1ae93e[_0x3298da(0x1d7)](_0x39d65c);}}document[_0x3298da(0x1c9)]('quality-modal')[_0x3298da(0x1d8)][_0x3298da(0x1f6)]=_0x3298da(0x1cb);}function _0x2499(_0xd38cdf,_0x48648c){_0xd38cdf=_0xd38cdf-0x1c8;const _0x105c70=_0x105c();let _0x249938=_0x105c70[_0xd38cdf];return _0x249938;}function closeQuality(){const _0x44151a=_0x2b7dd3;document['getElementById']('quality-modal')[_0x44151a(0x1d8)][_0x44151a(0x1f6)]='none';}function filterBySport(_0x222f51,_0x499c0){const _0x22d2e1=_0x2b7dd3;currentFilter=_0x222f51,document['querySelectorAll'](_0x22d2e1(0x1db))[_0x22d2e1(0x1e8)](_0x2e8326=>_0x2e8326[_0x22d2e1(0x203)]['remove'](_0x22d2e1(0x1cf))),_0x499c0[_0x22d2e1(0x203)][_0x22d2e1(0x1e5)](_0x22d2e1(0x1cf)),renderMatches();}function _0x105c(){const _0x147eb2=['indexOf','424elbTHb','location','getElementById','live','flex','title','quality-list','data-start','active','now','auto','auto_streams','querySelector','3421926rUjLwL','error','.status-badge','appendChild','style','floor','quality-btn','.nav-btn','image_cdn','true','951wpYLLC','image','LIVE','1044VAjFyj','</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22status-badge\x20','querySelectorAll','6mVCdHi','add','createElement','setAttribute','forEach','https://cinearena-site.github.io/fancode/plyr.html?url=','RESOLUTION=','382189ZsDVsw','onclick','\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22card-icon-bg\x22><img\x20src=\x22','includes','join','filter','.exam-card','759374piwUvx','232515CMZwko','https://fcapi.amitbala1993.workers.dev/','Load\x20Error','display','getAttribute','getTime','status','9079gcOWky','●\x20LIVE','\x22\x20data-live=\x22','all','button','6069030iswVNJ','length','split','--:--:--','classList','data-live','matches','innerText','href','category','className','main-grid','</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>','\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22exam-card\x22\x20onclick=\x22showQualities(','innerHTML'];_0x105c=function(){return _0x147eb2;};return _0x105c();}function updateLiveUI(){const _0x23cc20=_0x2b7dd3;document[_0x23cc20(0x1e3)](_0x23cc20(0x1f1))[_0x23cc20(0x1e8)](_0x1914d5=>{const _0x4a2c58=_0x23cc20;if(_0x1914d5[_0x4a2c58(0x1f7)]('data-live')===_0x4a2c58(0x1dd))return;const _0x267eb8=parseInt(_0x1914d5['getAttribute'](_0x4a2c58(0x1ce)))-Date[_0x4a2c58(0x1d0)](),_0x545fa4=_0x1914d5[_0x4a2c58(0x1d3)](_0x4a2c58(0x1d6));if(_0x267eb8<=0x0)_0x545fa4[_0x4a2c58(0x20d)]=_0x4a2c58(0x1fb),_0x545fa4[_0x4a2c58(0x203)]['add'](_0x4a2c58(0x1ca)),_0x1914d5[_0x4a2c58(0x1e7)](_0x4a2c58(0x204),_0x4a2c58(0x1dd));else{const _0x1ccc29=Math[_0x4a2c58(0x1d9)](_0x267eb8/0x36ee80),_0x48ee1b=Math[_0x4a2c58(0x1d9)](_0x267eb8%0x36ee80/0xea60),_0x2b1b3f=Math[_0x4a2c58(0x1d9)](_0x267eb8%0xea60/0x3e8);_0x545fa4['innerHTML']=_0x1ccc29+'h\x20'+_0x48ee1b+'m\x20'+_0x2b1b3f+'s';}});}initApp();
-    </script>
+<main class="grid-container" id="main-grid">
+    <div class="loader-placeholder"><i class="fas fa-spinner fa-pulse"></i> Loading matches...</div>
+</main>
+
+<nav class="bottom-nav">
+    <div class="nav-btn active" data-sport="all" onclick="filterBySport('all', this)">
+        <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="#FFC107" stroke-width="1.5"><path d="M3 10L12 3L21 10L12 17L3 10Z" fill="#FFC107" stroke="none"/><circle cx="12" cy="10" r="2" fill="white"/></svg>
+        <span class="nav-label">ALL</span>
+    </div>
+    <div class="nav-btn" data-sport="Cricket" onclick="filterBySport('Cricket', this)">
+        <i class="fas fa-baseball-ball nav-svg" style="font-size: 24px; color:white;"></i>
+        <span class="nav-label">CRICKET</span>
+    </div>
+    <div class="nav-btn" data-sport="Football" onclick="filterBySport('Football', this)">
+        <i class="fas fa-futbol nav-svg" style="font-size: 24px; color:white;"></i>
+        <span class="nav-label">FOOTBALL</span>
+    </div>
+    <div class="nav-btn" data-sport="Tennis" onclick="filterBySport('Tennis', this)">
+        <i class="fas fa-table-tennis-paddle-ball nav-svg" style="font-size: 24px; color:white;"></i>
+        <span class="nav-label">TENNIS</span>
+    </div>
+</nav>
+
+<script>
+    // --------------------------------------------------------------
+    // ENHANCED DYNAMIC HANDLER FOR NEW JSON FORMAT (matches + upcoming_matches)
+    // API endpoint (replace with your actual API URL if needed)
+    const API_ENDPOINT = "https://fcapi.amitbala1993.workers.dev/";  // use the same worker or static json
+
+    let fullMatchList = [];       // combined array (live + upcoming with normalized fields)
+    let currentSportFilter = 'all';
+    let activeMatchIndexMap = {}; // store index references for quality
+
+    // Helper: parse datetime from "31 March 2026 07:00 PM" format
+    function parseCustomDate(dateStr) {
+        if (!dateStr) return new Date().getTime() + 86400000;
+        try {
+            // format: "31 March 2026 07:00 PM" or "1 April 2026 12:00 AM"
+            let cleaned = dateStr.replace(/\s+/g, ' ').trim();
+            let parts = cleaned.split(' ');
+            let day = parseInt(parts[0]);
+            let monthStr = parts[1];
+            let year = parseInt(parts[2]);
+            let timePart = parts[3] + ' ' + parts[4]; // "07:00 PM"
+            let monthMap = { "January":0, "February":1, "March":2, "April":3, "May":4, "June":5, "July":6, "August":7, "September":8, "October":9, "November":10, "December":11 };
+            let month = monthMap[monthStr];
+            if (month === undefined) return new Date().getTime() + 3600000;
+            let dateObj = new Date(year, month, day);
+            let timeRegex = /(\d{1,2}):(\d{2})\s?(AM|PM)/i;
+            let match = timePart.match(timeRegex);
+            if (match) {
+                let hours = parseInt(match[1]);
+                let minutes = parseInt(match[2]);
+                let ampm = match[3].toUpperCase();
+                if (ampm === 'PM' && hours !== 12) hours += 12;
+                if (ampm === 'AM' && hours === 12) hours = 0;
+                dateObj.setHours(hours, minutes, 0, 0);
+            } else {
+                dateObj.setHours(0,0,0,0);
+            }
+            return dateObj.getTime();
+        } catch(e) { return new Date().getTime() + 3600000; }
+    }
+
+    // transform incoming JSON to unified match objects
+    function normalizeMatches(apiData) {
+        const combined = [];
+        // live matches (status: "started" or type: "live")
+        if (apiData.matches && Array.isArray(apiData.matches)) {
+            apiData.matches.forEach(m => {
+                let isLiveNow = (m.status === "started" || m.type === "live");
+                let startTimestamp = isLiveNow ? Date.now() - 1000 : parseCustomDate(m.startTime);
+                if (!m.startTime && !isLiveNow) startTimestamp = Date.now() + 7200000;
+                let resolutions = m.all_resolutions || {};
+                // build resolutions array for quality picker
+                let qualityMap = {};
+                if (resolutions && typeof resolutions === 'object') {
+                    Object.keys(resolutions).forEach(res => {
+                        let url = resolutions[res];
+                        if (url && url.includes('.m3u8')) qualityMap[res] = url;
+                    });
+                }
+                // fallback stream_url
+                let fallbackStream = m.stream_url || (resolutions['1080p'] || resolutions['720p'] || '');
+                combined.push({
+                    id: m.match_id || `live_${Math.random()}`,
+                    title: m.match || m.tournament || "Live Match",
+                    tournament: m.tournament || "",
+                    category: m.category || "Sports",
+                    image: m.image || "https://via.placeholder.com/150?text=Sports",
+                    isLive: isLiveNow,
+                    startTime: startTimestamp,
+                    statusText: isLiveNow ? "LIVE" : "Upcoming",
+                    resolutions: qualityMap,
+                    fallbackStream: fallbackStream,
+                    rawStreamUrl: fallbackStream
+                });
+            });
+        }
+        // upcoming_matches array
+        if (apiData.upcoming_matches && Array.isArray(apiData.upcoming_matches)) {
+            apiData.upcoming_matches.forEach(up => {
+                let startTimestamp = parseCustomDate(up.startTime);
+                combined.push({
+                    id: up.match_id || `up_${Math.random()}`,
+                    title: up.match || up.tournament || "Upcoming Event",
+                    tournament: up.tournament || "",
+                    category: up.category || "Sports",
+                    image: up.image || "https://via.placeholder.com/150?text=Event",
+                    isLive: false,
+                    startTime: startTimestamp,
+                    statusText: "Upcoming",
+                    resolutions: {},
+                    fallbackStream: "",
+                    rawStreamUrl: ""
+                });
+            });
+        }
+        // sort by startTime (earlier first)
+        combined.sort((a,b) => a.startTime - b.startTime);
+        return combined;
+    }
+
+    // render grid cards
+    function renderMatches() {
+        const container = document.getElementById('main-grid');
+        if (!fullMatchList.length) {
+            container.innerHTML = '<div class="loader-placeholder"><i class="fas fa-tv"></i> No matches found<br><span style="font-size:12px;">Check back soon!</span></div>';
+            return;
+        }
+        let filtered = currentSportFilter === 'all' ? fullMatchList : fullMatchList.filter(m => m.category.toLowerCase() === currentSportFilter.toLowerCase());
+        if (filtered.length === 0) {
+            container.innerHTML = `<div class="loader-placeholder"><i class="fas fa-filter"></i> No ${currentSportFilter} matches</div>`;
+            return;
+        }
+        container.innerHTML = filtered.map((match, idx) => {
+            const originalIndex = fullMatchList.findIndex(m => m.id === match.id);
+            const isLive = match.isLive;
+            const badgeClass = isLive ? 'live' : '';
+            const badgeText = isLive ? '● LIVE' : (match.statusText === 'Upcoming' ? '⏱️ Upcoming' : '📅');
+            // countdown or live indicator
+            let timeAttr = match.startTime;
+            return `
+                <div class="exam-card" data-match-idx="${originalIndex}" data-live="${isLive}" data-start="${match.startTime}" onclick="onCardClick(${originalIndex})">
+                    <div class="card-icon-bg">
+                        <img src="${match.image}" alt="thumbnail" onerror="this.src='https://via.placeholder.com/150?text=Sports'">
+                    </div>
+                    <div class="card-label">${escapeHtml(match.title.length > 38 ? match.title.slice(0,35)+'...' : match.title)}</div>
+                    <div class="status-badge ${badgeClass}">${badgeText}</div>
+                    ${!isLive ? `<div class="countdown-timer" style="font-size:8px; font-weight:600; margin-top:6px; color:#2c5f8a;" data-time="${match.startTime}">--:--:--</div>` : '<div style="height:18px;"></div>'}
+                </div>
+            `;
+        }).join('');
+        // start countdown updater for upcoming cards
+        updateAllCountdowns();
+    }
+
+    function escapeHtml(str) { if(!str) return ''; return str.replace(/[&<>]/g, function(m){if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+
+    function updateAllCountdowns() {
+        const timers = document.querySelectorAll('.countdown-timer');
+        timers.forEach(el => {
+            const startMs = parseInt(el.getAttribute('data-time'));
+            if (!startMs || isNaN(startMs)) return;
+            const now = Date.now();
+            const diff = startMs - now;
+            if (diff <= 0) {
+                el.innerText = '🔴 LIVE NOW';
+                // refresh UI after becoming live (reload match status)
+                const parentCard = el.closest('.exam-card');
+                if (parentCard && !parentCard.getAttribute('data-live') === 'true') {
+                    // optional: update status
+                }
+                return;
+            }
+            const hours = Math.floor(diff / (1000 * 3600));
+            const mins = Math.floor((diff % (3600000)) / 60000);
+            const secs = Math.floor((diff % 60000) / 1000);
+            el.innerText = `${hours}h ${mins}m ${secs}s`;
+        });
+    }
+
+    // click on card => show quality selection if live, else alert upcoming
+    function onCardClick(index) {
+        const match = fullMatchList[index];
+        if (!match) return;
+        if (!match.isLive) {
+            let timeStr = new Date(match.startTime).toLocaleString();
+            alert(`⏰ Upcoming Match\n${match.title}\nStarts at: ${timeStr}`);
+            return;
+        }
+        // live match: check resolutions
+        const resObj = match.resolutions;
+        const resKeys = Object.keys(resObj).sort((a,b) => {
+            const pA = parseInt(a.replace('p','')) || 0;
+            const pB = parseInt(b.replace('p','')) || 0;
+            return pB - pA;
+        });
+        const qualityContainer = document.getElementById('quality-list');
+        qualityContainer.innerHTML = '';
+        if (resKeys.length === 0 && match.fallbackStream) {
+            // direct play
+            const btn = document.createElement('button');
+            btn.className = 'quality-btn';
+            btn.innerText = 'Play Stream';
+            btn.onclick = () => {
+                window.location.href = `https://cinearena-site.github.io/fancode/plyr.html?url=${encodeURIComponent(match.fallbackStream)}`;
+                closeQualityModal();
+            };
+            qualityContainer.appendChild(btn);
+        } else if (resKeys.length > 0) {
+            resKeys.forEach(res => {
+                const url = resObj[res];
+                if (!url) return;
+                const btn = document.createElement('button');
+                btn.className = 'quality-btn';
+                btn.innerText = `${res.toUpperCase()}`;
+                btn.onclick = () => {
+                    window.location.href = `https://cinearena-site.github.io/fancode/plyr.html?url=${encodeURIComponent(url)}`;
+                    closeQualityModal();
+                };
+                qualityContainer.appendChild(btn);
+            });
+        } else {
+            const msg = document.createElement('div');
+            msg.innerText = 'No stream URL available';
+            msg.style.padding = '20px';
+            qualityContainer.appendChild(msg);
+        }
+        document.getElementById('quality-modal').style.display = 'flex';
+    }
+
+    function closeQualityModal() {
+        document.getElementById('quality-modal').style.display = 'none';
+    }
+
+    function toggleDisclaimer() {
+        const modal = document.getElementById('disclaimer-modal');
+        modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+    function filterBySport(sport, element) {
+        currentSportFilter = sport;
+        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+        if (element) element.classList.add('active');
+        renderMatches();
+        setInterval(() => updateAllCountdowns(), 1000);
+    }
+
+    // update live status on timer (every second)
+    let liveCheckInterval = null;
+    function startLiveMonitor() {
+        if (liveCheckInterval) clearInterval(liveCheckInterval);
+        liveCheckInterval = setInterval(() => {
+            let changed = false;
+            fullMatchList.forEach(match => {
+                if (!match.isLive && match.startTime <= Date.now()) {
+                    match.isLive = true;
+                    match.statusText = "LIVE";
+                    changed = true;
+                }
+            });
+            if (changed) renderMatches();
+            updateAllCountdowns();
+        }, 2000);
+    }
+
+    // Fetch from API (the given JSON endpoint or static)
+    async function loadMatchesFromAPI() {
+        try {
+            const response = await fetch(API_ENDPOINT);
+            if (!response.ok) throw new Error("Network error");
+            const data = await response.json();
+            // handle both array or object
+            let matchesData = data;
+            if (data.matches || data.upcoming_matches) {
+                matchesData = data;
+            } else if (Array.isArray(data)) {
+                matchesData = { matches: data, upcoming_matches: [] };
+            } else {
+                matchesData = { matches: [], upcoming_matches: [] };
+            }
+            fullMatchList = normalizeMatches(matchesData);
+            renderMatches();
+            startLiveMonitor();
+        } catch (err) {
+            console.error("API fetch failed", err);
+            document.getElementById('main-grid').innerHTML = '<div class="loader-placeholder"><i class="fas fa-exclamation-triangle"></i> Could not load matches.<br> Check connection or API.</div>';
+            // fallback demo data to show UI working (optional but helpful)
+            fallbackDemoData();
+        }
+    }
+
+    function fallbackDemoData() {
+        fullMatchList = [
+            { id:"demo1", title:"India vs Australia (T20)", category:"Cricket", image:"https://images.fancode.com/skillup-uploads/cms-media/FC_Sports_Default_cricket-old.jpg", isLive:true, startTime:Date.now(), statusText:"LIVE", resolutions:{ "720p":"https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8","1080p":"https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"}, fallbackStream:"https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" },
+            { id:"demo2", title:"Real Madrid vs Barcelona", category:"Football", image:"https://images.fancode.com/aig/match/v1774680543070/141493_CASACARDS_APP.png", isLive:false, startTime:Date.now() + 7200000, statusText:"Upcoming", resolutions:{}, fallbackStream:"" }
+        ];
+        renderMatches();
+        startLiveMonitor();
+    }
+
+    // update live status manually also for live detection
+    window.onload = () => {
+        loadMatchesFromAPI();
+        // refresh countdown every second
+        setInterval(() => updateAllCountdowns(), 1000);
+    };
+    // expose globally
+    window.filterBySport = filterBySport;
+    window.toggleDisclaimer = toggleDisclaimer;
+    window.onCardClick = onCardClick;
+    window.closeQualityModal = closeQualityModal;
+</script>
 </body>
 </html>
